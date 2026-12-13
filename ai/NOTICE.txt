@@ -1,0 +1,21 @@
+DoomGuard 2.0 bundled components
+
+ONNX Runtime Web 1.20.1, MIT (ort-license.txt)
+https://www.npmjs.com/package/onnxruntime-web/v/1.20.1
+
+CLIP ViT-B/32, MIT (clip-license.txt)
+https://huggingface.co/Xenova/clip-vit-base-patch32
+https://github.com/openai/CLIP
+Quantized ONNX visual encoder and locally generated text reference embeddings (vision.json).
+
+Multilingual MiniLM L12 v2, Apache 2.0 (data-license.txt)
+https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2
+https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+Quantized ONNX weights, extracted Unigram vocabulary and locally generated reference embeddings (text.json).
+
+Tesseract.js 5.1.1 (LICENSE.md and *.LICENSE.txt) and tesseract.js-core 5.1.1 (core-license.txt), Apache 2.0
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+Korean and English trained data, Apache 2.0 (data-license.txt)
+https://github.com/tesseract-ocr/tessdata_best/blob/main/kor.traineddata
+https://github.com/tesseract-ocr/tessdata_fast/blob/main/eng.traineddata

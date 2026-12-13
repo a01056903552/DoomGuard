@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>둠가드 설정</title>
+<style>
+*{box-sizing:border-box}
+body{width:336px;background:#101d20;margin:0;color:#f3fbfa;font:14px/1.55 "Malgun Gothic",sans-serif;letter-spacing:-.35px}
+header,label,footer{display:flex;align-items:center;justify-content:space-between}
+header{padding:19px 20px;background:#14292b}
+h1{margin:0;font-size:18px;display:flex;gap:9px;align-items:center}
+#status{color:#81efd1;font-size:12px;font-weight:bold}
+main{padding:0 20px 16px}
+label{padding:16px 0;border-bottom:1px solid #304042;cursor:pointer}
+small{display:block;color:#aec1c3;font-size:12px;margin-top:4px}
+input{appearance:none;background:#506365;width:38px;height:22px;border-radius:20px;margin:0;cursor:pointer}
+input:before{content:"";display:block;background:white;width:16px;height:16px;border-radius:50%;margin:3px}
+input:checked{background:#75efd1}
+input:checked:before{transform:translateX(16px);background:#102826}
+textarea{width:100%;background:#0b1619;border:1px solid #3d5457;color:white;border-radius:8px;resize:vertical;margin:10px 0;padding:9px;font:13px/1.5 inherit}
+textarea::placeholder{color:#99afb0}
+button{background:#80edd0;color:#102826;border:0;border-radius:7px;padding:9px 17px;font-weight:bold;cursor:pointer}
+button:hover{background:#b3ffe9}
+#saved{color:#86edd2;font-size:12px}
+#threshold{appearance:auto;width:100%;height:16px;accent-color:#75efd1;background:transparent}
+#threshold:before{display:none}
+#options{padding:10px 12px;background:#193235;border-radius:10px;margin-top:8px}
+#options label{padding:0 0 6px;border:0;font-size:12px}
+output{color:#85f2d3;font-weight:bold}
+textarea{font:13px/1.45 "Malgun Gothic",sans-serif}
+</style></head>
+<body><header><h1><img src="48.png" width="30" alt="">둠가드</h1><span id="status"></span></header>
+<main>
+<label><span><b>전체 사이트 보호</b><small>관련 글과 사진을 경고문으로 가립니다.</small></span><input id="enabled" type="checkbox" role="switch"></label>
+<label><span><b>단독 표기도 차단</b><small>‘둠스데이’ 또는 ‘Doomsday’만 있어도<br>가립니다. 끄면 마블 관련 단서를 확인합니다.</small></span><input id="solo" type="checkbox" role="switch"></label>
+<label><span><b>기기 내 AI 분석</b><small>글과 유튜브 썸네일을 검사합니다.<br>유튜브 구독 탭은 제목만 검사합니다.</small></span><input id="ai" type="checkbox" role="switch"></label>
+<div id="options" hidden>
+<label for="threshold">추가 차단 기준 <output id="points"></output></label>
+<input id="threshold" type="range" min="1" max="100" value="75">
+<small>낮출수록 더 많이 가립니다. 기존 차단은 유지됩니다.</small>
+</div>
+<div style="margin-top:12px"><b>추가 차단어</b><small>한 줄에 하나씩 입력하세요. 단독으로도 차단됩니다.</small></div>
+<textarea id="extra" rows="3" maxlength="1500" aria-label="추가 차단어" placeholder="예) 영화 별칭"></textarea>
+<footer><span role="status" id="saved"></span><button>차단어 저장</button></footer>
+</main><script src="popup.js"></script></body></html>
+

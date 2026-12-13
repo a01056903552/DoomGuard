@@ -1,0 +1,26 @@
+html[data-dg-page] body, html[data-dg-page] body *,
+[data-dg-hide], [data-dg-hide] * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+[data-dg-hide] { min-height: 44px !important; }
+[data-dg-relative] { position: relative !important; }
+html:not([data-dg-page]) [data-dg-hide] > dg-warning {
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+html:not([data-dg-page]) [data-dg-hide] [data-dg-hide] > dg-warning,
+html:not([data-dg-page]) [data-dg-hide] > dg-standalone {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+[data-dg-replace] { display:none !important; }
+html[data-dg-page] {overflow:hidden !important}
+
+html[data-dg-loading] body {opacity:0 !important}
+[data-dg-check] {position:relative!important;pointer-events:none!important;min-height:44px!important}
+[data-dg-check] > * {opacity:0!important}
+[data-dg-check]::after {
+  content:"둠가드 · AI 검사 중";position:absolute;inset:0;display:grid;place-items:center;
+  z-index:2147483646;background:#13272a;color:#89ead2;font:600 13px "Malgun Gothic",sans-serif;border-radius:10px;
+}

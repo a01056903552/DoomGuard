@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "둠가드 | 어벤져스 둠스데이 차단",
+  "version": "2.1.0",
+  "description": "둠스데이 관련 글, 댓글, 사진을 가리고 열기 전에 경고합니다.",
+  "icons": {
+    "16": "16.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.ytimg.com/*"
+  ],
+  "background": {
+    "page": "ai/engine.html",
+    "persistent": false
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' https://*.ytimg.com"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "둠가드 설정"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start",
+      "css": [
+        "guard.css"
+      ],
+      "js": [
+        "analysis.js",
+        "guard.js"
+      ]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "doomguard@a01056903552.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

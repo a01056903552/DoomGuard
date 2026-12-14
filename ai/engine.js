@@ -6,8 +6,12 @@ const session=path=>ort.InferenceSession.create(path,{executionProviders:['wasm'
 const once=fn=>{let p; return ()=>p ||= fn().catch(e=>{p=null;throw e})};
 const language=once(async()=>{
   const [model,refs,vocab]=await Promise.all([session('multi.onnx'),json('text.json'),json('vocab.json')]);
-  const ids=new Map(vocab.map(([word],i)=>[word,i]));
-  return {model,refs,ids,vocab};
+  const ids=new Map(), weights=new Float32Array(vocab.length);
+  for(let i=0;i<vocab.length;i++){
+    ids.set(vocab[i][0],i);
+    weights[i]=vocab[i][1];
+  }
+  return {model,refs,ids,weights};
 });
 const vision=once(()=>Promise.all([session('vision_model_quantized.onnx'),json('vision.json')]));
 const makeReader=lang=>once(async()=>{
@@ -21,7 +25,7 @@ const makeReader=lang=>once(async()=>{
 });
 const reader=makeReader('kor+eng'), korean=makeReader('kor');
 // Unigram segmentation with a bounded Viterbi search.
-function tokenize(text,{ids,vocab}) {
+function tokenize(text,{ids,weights}) {
   const tokens=[0];
   for (const word of text.normalize('NFKC').trim().split(/\s+/)) {
     const s='▁'+word,n=s.length,score=Array(n+1).fill(-Infinity),prev=[],pick=[];
@@ -30,7 +34,7 @@ function tokenize(text,{ids,vocab}) {
       for(let j=i+1;j<=Math.min(n,i+32);j++){
         const id=ids.get(s.slice(i,j));
         if(id===undefined && j>i+1) continue;
-        const v=score[i]+(id===undefined?-30:vocab[id][1]);
+        const v=score[i]+(id===undefined?-30:weights[id]);
         if(v>score[j]) {score[j]=v;prev[j]=i;pick[j]=id??3}
       }
     }

@@ -10,7 +10,17 @@
   const block = 'li,td,th,p,h1,h2,h3,h4,h5,h6,blockquote,figcaption,pre,div,section,a';
   const attrs = ['alt','title','aria-label','src','srcset','data-src','data-original','poster','href','data-thumb'];
   const compact = s => s.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{Cf}+#|~]/gu,'');
+  const memo = new Map();
   function matches(s) {
+    if(!s || !s.trim()) return false;
+    if(s.length>256) return evaluateText(s);
+    if(memo.has(s)) return memo.get(s);
+    const result=evaluateText(s);
+    if(memo.size>=1024) memo.delete(memo.keys().next().value);
+    memo.set(s,result);
+    return result;
+  }
+  function evaluateText(s) {
     if (!s) return false;
     if (s.includes('%')) { try {s = decodeURIComponent(s)} catch {} }
     const t = compact(s);
@@ -186,10 +196,18 @@
       for (const [el,host] of hidden) {
         if (!el.isConnected || !host.isConnected) {restore(el); if(el.isConnected) roots.add(el)}
       }
+      // Inspect only the outermost changed subtrees in a mutation batch.
+      const checked=new Set();
       for (const r of roots) {
         if (!r?.isConnected || !document.body.contains(r)) continue;
+        let ancestor=r.parentElement;
+        while(ancestor && !roots.has(ancestor)) ancestor=ancestor.parentElement;
+        if(ancestor && document.body.contains(ancestor)) continue;
         const old = r.closest('[data-dg-hide],[data-dg-replace]');
-        if (old) {restore(old); scan(old)}
+        if (old) {
+          if(checked.has(old)) continue;
+          checked.add(old);restore(old);scan(old);
+        }
         else scan(r);
       }
     }
@@ -214,6 +232,7 @@
   function load() {
     chrome.storage.local.get(defaults, value => {
       settings=value;
+      memo.clear();
       words=value.extra.split('\n').map(compact).filter(Boolean);
       opened=new WeakMap(); pageOpen=false; refresh(null);
       document.documentElement?.removeAttribute('data-dg-loading');
@@ -226,7 +245,7 @@
     window.navigation?.addEventListener('currententrychange',route);
     document.addEventListener('yt-navigate-finish',route);
   }
-  addEventListener('pageshow',()=>refresh(null));
+  addEventListener('pageshow',e=>{if(e.persisted) refresh(null)});
   const first = document.documentElement;
   first?.setAttribute('data-dg-loading','');
   setTimeout(()=>first?.removeAttribute('data-dg-loading'),1000);

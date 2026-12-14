@@ -1,15 +1,25 @@
 # DoomGuard · 둠가드
 
-어벤져스 둠스데이 관련 게시글, 댓글, 사진과 유튜브 영상을 가리는 Chrome 확장 프로그램입니다. 경고를 누르면 선택한 항목을 열 수 있습니다.
+어벤져스 둠스데이 관련 게시글, 댓글, 사진과 유튜브 영상을 가리는 Chrome 및 Firefox 확장 프로그램입니다. 경고를 누르면 선택한 항목을 열 수 있습니다.
 
-**[설치용 DoomGuard.zip 다운로드](https://github.com/a01056903552/DoomGuard/releases/download/v2.0.1/DoomGuard.zip)** · [사용 안내](사용안내.txt) · [모델 및 라이브러리 출처](ai/NOTICE.txt)
+**[설치용 DoomGuard-Chrome-2.1.0.zip 다운로드](https://github.com/a01056903552/DoomGuard/releases/download/v2.1.0/DoomGuard-Chrome-2.1.0.zip)** · [사용 안내](사용안내.txt) · [모델 및 라이브러리 출처](ai/NOTICE.txt)
 
-## 설치
+## Chrome 설치
 
-1. [릴리스](https://github.com/a01056903552/DoomGuard/releases/latest)에서 **DoomGuard.zip**을 받아 압축을 풉니다. GitHub가 자동 생성하는 Source code 압축본에는 AI 모델과 실행 라이브러리가 빠져 있습니다.
+1. [릴리스](https://github.com/a01056903552/DoomGuard/releases/latest)에서 **DoomGuard-Chrome-2.1.0.zip**을 받아 압축을 풉니다. GitHub가 자동 생성하는 Source code 압축본에는 AI 모델과 실행 라이브러리가 빠져 있습니다.
 2. 데스크톱 Chrome 116 이상에서 `chrome://extensions`를 열고 개발자 모드를 켭니다.
 3. **압축해제된 확장 프로그램을 로드합니다**를 선택한 뒤 `manifest.json`이 있는 DoomGuard 폴더를 지정합니다.
 4. 기존 탭을 새로고침합니다. 설치한 폴더는 그대로 보관하세요.
+
+## Firefox 설치
+
+Firefox 140 이상을 지원합니다. [릴리스](https://github.com/a01056903552/DoomGuard/releases/tag/v2.1.0)에 Mozilla 서명된 `.xpi`가 게시되면 해당 파일을 Firefox로 열어 설치하세요. 서명 전에는 임시 설치만 가능합니다.
+
+## 2.1.0 변경 사항
+
+- 같은 작업에서 추가된 상위·하위 요소를 한 번만 검사합니다.
+- 반복되는 문구와 동일한 AI 요청을 재사용하고 토큰 가중치를 메모리에 더 작게 저장합니다.
+- Firefox용 백그라운드 페이지를 추가했습니다. 두 브라우저 모두 유튜브 구독 탭에서는 제목만 검사합니다.
 
 ## 검사 범위
 
@@ -23,12 +33,14 @@ AI는 기본적으로 꺼져 있습니다. 켜면 기존 규칙을 유지하면�
 
 ## 개인정보 및 권한
 
-웹페이지에 표시된 항목을 검사하기 위해 HTTP 및 HTTPS 페이지에 접근합니다. 설정은 Chrome 로컬 저장소에 보관하고 AI는 확장 프로그램의 백그라운드 문서에서 실행합니다. 외부 AI 서비스에 글이나 사진을 보내지 않습니다. 썸네일을 직접 읽을 수 없으면 유튜브 이미지 서버에서 다시 요청할 수 있습니다.
+웹페이지에 표시된 항목을 검사하기 위해 HTTP 및 HTTPS 페이지에 접근합니다. 설정은 브라우저 로컬 저장소에 보관하고 AI는 확장 프로그램의 백그라운드 문서에서 실행합니다. 외부 AI 서비스에 글이나 사진을 보내지 않습니다. 썸네일을 직접 읽을 수 없으면 유튜브 이미지 서버에서 다시 요청할 수 있습니다.
 
 ## 소스 코드로 작업하기
 
 설치용 ZIP을 푼 뒤 이 저장소의 같은 경로에 있는 파일을 덮어쓰면 모델과 라이브러리를 유지한 채 코드를 수정할 수 있습니다. 수정 후 확장 프로그램 관리 화면에서 새로고침하세요.
 
-v2.0.1 설치 파일 SHA-256
+Firefox용으로 빌드할 때는 Chrome 설치 폴더 위에 이 저장소의 공통 파일을 적용하고, 마지막으로 `firefox/`의 내용물을 폴더 루트에 덮어쓰세요. manifest.json이 압축 최상단에 오도록 ZIP으로 묶습니다.
 
-`d075f8cdba4fd943f2f943da708e7d8a284a21af6091854b3f8a1e2b0316cf53`
+v2.1.0 Chrome 설치 파일 SHA-256
+
+`0f20c837442f1a7935773a49387f98c37d2f3e25f8891bbacd144bebb1638280`

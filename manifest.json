@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "둠가드 | 어벤져스 둠스데이 차단",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "minimum_chrome_version": "116",
   "description": "둠스데이 관련 글, 댓글, 사진을 가리고 열기 전에 경고합니다.",
   "icons": {"16":"16.png","48":"48.png","128":"128.png"},

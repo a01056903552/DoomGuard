@@ -13,7 +13,7 @@
 
 ## Firefox 설치
 
-Firefox 140 이상을 지원합니다. [릴리스](https://github.com/a01056903552/DoomGuard/releases/tag/v2.1.0)에 Mozilla 서명된 `.xpi`가 게시되면 해당 파일을 Firefox로 열어 설치하세요. 서명 전에는 임시 설치만 가능합니다.
+데스크톱 Firefox 140 이상에서 [Mozilla 서명본 DoomGuard-Firefox-2.1.0.xpi](https://github.com/a01056903552/DoomGuard/releases/download/v2.1.0/DoomGuard-Firefox-2.1.0.xpi)를 열어 설치하세요. 파일이 저장되면 `about:addons`에서 톱니바퀴 메뉴의 **파일에서 부가 기능 설치**를 선택하세요.
 
 ## 2.1.0 변경 사항
 
@@ -39,8 +39,17 @@ AI는 기본적으로 꺼져 있습니다. 켜면 기존 규칙을 유지하면�
 
 설치용 ZIP을 푼 뒤 이 저장소의 같은 경로에 있는 파일을 덮어쓰면 모델과 라이브러리를 유지한 채 코드를 수정할 수 있습니다. 수정 후 확장 프로그램 관리 화면에서 새로고침하세요.
 
-Firefox용으로 빌드할 때는 Chrome 설치 폴더 위에 이 저장소의 공통 파일을 적용하고, 마지막으로 `firefox/`의 내용물을 폴더 루트에 덮어쓰세요. manifest.json이 압축 최상단에 오도록 ZIP으로 묶습니다.
+Firefox 제출본은 main 브랜치의 저장소 루트에서 Python 3.10 이상으로 아래 명령을 실행하면 만들 수 있습니다. 공식 Chrome ZIP의 해시를 확인한 뒤 Firefox 전용 파일을 적용하고 모델과 어휘 데이터를 분할합니다. 출력 ZIP은 서명 전 개발용입니다.
+
+```sh
+python firefox/build.py DoomGuard-Chrome-2.1.0.zip DoomGuard-Firefox-unsigned-2.1.0.zip
+```
 
 v2.1.0 Chrome 설치 파일 SHA-256
 
 `0f20c837442f1a7935773a49387f98c37d2f3e25f8891bbacd144bebb1638280`
+
+
+v2.1.0 Firefox 서명본 SHA-256
+
+`302d5f6bc63631bb25f79d4441e0234ad76cd35546011a7a8e34d03215e21cf6`
